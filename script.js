@@ -218,3 +218,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const firstVisible = thumbs.findIndex(t => t.style.display !== 'none');
     setActive(firstVisible >= 0 ? firstVisible : 0);
 })();
+
+// Bloqueo de la vista en pantallas pequeñas (móvil)
+(function() {
+    const MOBILE_BREAKPOINT = 720; // ancho en px por debajo del cual se bloquea
+    const mobileBlock = document.getElementById('mobile-block');
+    if (!mobileBlock) return;
+
+    function setMobileBlocked(blocked) {
+        if (blocked) {
+            mobileBlock.style.display = 'flex';
+            mobileBlock.setAttribute('aria-hidden', 'false');
+            document.documentElement.classList.add('mobile-blocked');
+            document.body.classList.add('mobile-blocked');
+        } else {
+            mobileBlock.style.display = 'none';
+            mobileBlock.setAttribute('aria-hidden', 'true');
+            document.documentElement.classList.remove('mobile-blocked');
+            document.body.classList.remove('mobile-blocked');
+        }
+    }
+
+    function checkMobileView() {
+        const w = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+        // Si quieres evaluar también por altura / orientación, puedes incorporarlo aquí
+        setMobileBlocked(w < MOBILE_BREAKPOINT);
+    }
+
+    // Ejecutar al cargar y ante cambios de tamaño/orientación
+    window.addEventListener('resize', checkMobileView);
+    window.addEventListener('orientationchange', checkMobileView);
+    document.addEventListener('DOMContentLoaded', checkMobileView);
+
+    // Ejecutar inmediatamente en caso de que script se cargue después del DOM
+    checkMobileView();
+})();

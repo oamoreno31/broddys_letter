@@ -218,3 +218,45 @@ body, html {
     border-color: #2b7cff;
     box-shadow: 0 10px 30px rgba(43,124,255,0.12);
 }
+
+/* Overlay para bloquear la vista en móviles */
+#mobile-block {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 99999;
+  background: rgba(8, 12, 20, 0.88);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.mobile-message {
+  max-width: 560px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 20px 28px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+
+.mobile-message h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mobile-message p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Si quieres forzar que no se pueda hacer scroll detrás del overlay */
+body.mobile-blocked {
+  overflow: hidden !important;
+}

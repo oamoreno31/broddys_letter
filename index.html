@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MacBook Pro - Carta Secreta</title>
+    <title>Carta</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -16,7 +16,7 @@
         <div class="user-avatar">
             <i class="fas fa-user"></i>
         </div>
-        <h2>Usuario Invitado</h2>
+        <h2>Broddy</h2>
         <div class="password-box">
             <input type="password" id="answer-input" placeholder="Pregunta: ¿Color del cielo?">
             <button id="unlock-btn"><i class="fas fa-arrow-right"></i></button>
@@ -44,7 +44,7 @@
         <div class="desktop-icons">
             <div class="icon" data-target="modal-letter">
                 <img src="https://cdn-icons-png.flaticon.com/512/6561/6561214.png" alt="Carta"  onclick="openModal('modal-letter')">
-                <span>Carta.doc</span>
+                <span>Broddy's Letter.doc</span>
             </div>
             <div class="icon" data-target="modal-music">
                 <img src="https://cdn-icons-png.flaticon.com/512/5968/5968750.png" alt="Spotify" onclick="openModal('modal-music')">
@@ -82,7 +82,8 @@
                 <div class="title">Spotify Player</div>
             </div>
             <div class="window-content">
-                <iframe src="https://open.spotify.com/embed/playlist/3fTxROXTK9IQU2QjAqnHca?utm_source=generator" width="100%" height="380" frameborder="0" allow="encrypted-media"></iframe>
+                <iframe src="https://open.spotify.com/embed/track/4tkkyHyE4B3LkOoUbDgGKs?utm_source=generator" width="100%" height="380" frameborder="0" allow="encrypted-media"></iframe>
+                <!-- <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4tkkyHyE4B3LkOoUbDgGKs?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe> -->
             </div>
         </div>
 
@@ -138,6 +139,14 @@
             </div>
         </div>
     </main>
+
+    <!-- Overlay que bloquea la página en vista móvil -->
+    <div id="mobile-block" role="alertdialog" aria-hidden="true" aria-label="Vista móvil bloqueada">
+      <div class="mobile-message">
+        <h2>Es mejor que lo veas desde un computador</h2>
+        <p>La experiencia completa funciona mejor en una pantalla más grande.</p>
+      </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="script.js"></script>
