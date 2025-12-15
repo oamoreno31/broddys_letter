@@ -1,55 +1,68 @@
-/* --- 1. General & Typography (Purple Palette) --- */
+/* --- 1. Variables y Configuración General (Moderno/Oscuro) --- */
 :root {
-    --primary-color: #5b3c8f; /* Deep Violet (Headings, Primary Text) */
-    --secondary-color: #9b59b6; /* Bright Lavender/Purple (Buttons, Borders) */
-    --background-color: #f7f3ff; /* Very Light Purple/Lavender Gray */
-    --text-color: #333;
-    --error-color: #e74c3c;
-    --border-radius: 10px;
+    --primary-color: #f0f0f0; /* Texto principal (Blanco/Gris claro) */
+    --secondary-color: #c0c0c0; /* Texto secundario (Gris metalizado) */
+    --accent-color: #ffd700; /* Oro/Amarillo metálico para acentos */
+    --background-color: #1a1a2e; /* Fondo Oscuro Profundo (Navy) */
+    --card-bg: #22223b; /* Fondo de la tarjeta (Púrpura Oscuro) */
+    --error-color: #ff6b6b;
+    --border-radius: 8px;
+}
+
+/* Fondo de partículas */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-color);
+    top: 0;
+    left: 0;
+    z-index: -1;
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: var(--background-color); 
+    font-family: 'Roboto', sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
-    color: var(--text-color);
+    color: var(--primary-color);
     padding: 20px;
     box-sizing: border-box;
 }
 
 h1, h2 {
-    font-family: 'Lora', serif;
-    color: var(--primary-color);
+    font-family: 'Roboto Mono', monospace; /* Fuente de código/moderna */
+    color: var(--accent-color); /* Título en color metálico */
     text-align: center;
     margin-bottom: 20px;
 }
 
-h1 { font-size: 2.2em; font-weight: 700; }
-h2 { font-size: 1.6em; font-weight: 700; }
+h1 { font-size: 2.4em; font-weight: 700; }
+h2 { font-size: 1.8em; font-weight: 700; }
 
 p {
-    line-height: 1.8;
+    line-height: 1.7;
     text-align: justify;
     margin-bottom: 15px;
-    font-weight: 400;
+    font-weight: 300;
 }
 
-/* --- 2. Container & Letter Step Layout --- */
+/* --- 2. Contenedor Principal --- */
 .letter-container {
-    background-color: #fff;
+    background-color: var(--card-bg);
     border-radius: var(--border-radius);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5); /* Sombra intensa para contraste */
     width: 100%;
-    max-width: 750px;
-    min-height: 500px;
+    max-width: 800px;
+    min-height: 550px;
     padding: 40px;
     box-sizing: border-box;
     position: relative; 
-    overflow: hidden; 
+    z-index: 10; /* Asegurar que esté sobre las partículas */
+    backdrop-filter: blur(5px); /* Pequeño desenfoque para efecto flotante */
+    border: 1px solid #333;
 }
 
 .letter-step {
@@ -72,31 +85,24 @@ p {
     opacity: 1; 
     position: static; 
     height: auto; 
-    min-height: 420px;
+    min-height: 470px;
 }
 
-/* --- 3. Security Lock Step (Step 0) Styling --- */
-#step-0 {
-    justify-content: center;
-    align-items: center;
-}
-
-.lock-header {
-    margin-bottom: 30px;
-}
+/* --- 3. Bloqueo de Seguridad (Step 0) --- */
+#step-0 { justify-content: center; align-items: center; }
 
 .password-area {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 400px;
+    max-width: 450px;
 }
 
 .password-area label {
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: var(--primary-color);
+    font-weight: 400;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
     text-align: center;
 }
 
@@ -104,7 +110,9 @@ p {
     width: 100%;
     padding: 12px;
     margin-bottom: 20px;
-    border: 2px solid #ccc;
+    background-color: #333;
+    color: var(--primary-color);
+    border: 2px solid var(--card-bg);
     border-radius: var(--border-radius);
     transition: border-color 0.3s;
     text-align: center;
@@ -112,13 +120,13 @@ p {
 }
 
 #answer-input:focus {
-    border-color: var(--secondary-color);
+    border-color: var(--accent-color);
     outline: none;
 }
 
 #unlock-btn {
-    background-color: var(--primary-color); /* Deep Violet Button */
-    color: white;
+    background-color: var(--accent-color);
+    color: var(--card-bg); /* Texto oscuro sobre acento metálico */
     padding: 12px 30px;
     border: none;
     border-radius: var(--border-radius);
@@ -126,10 +134,11 @@ p {
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.3s, transform 0.2s;
+    text-transform: uppercase;
 }
 
 #unlock-btn:hover {
-    background-color: #7b62a3; /* Lighter hover color */
+    background-color: #e0b400; 
     transform: scale(1.02);
 }
 
@@ -141,7 +150,7 @@ p {
 }
 
 
-/* --- 4. Content Specifics (Steps 2, 3, 4) --- */
+/* --- 4. Contenido (Steps 2, 3, 4) --- */
 .content-box {
     display: flex;
     align-items: flex-start;
@@ -155,10 +164,10 @@ p {
     min-width: 180px;
     max-width: 180px;
     height: 180px;
-    border-radius: var(--border-radius);
+    border-radius: 50%; /* Circular image */
     overflow: hidden;
-    border: 5px solid var(--secondary-color); /* Bright Lavender border */
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 3px solid var(--accent-color); 
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); /* Brillo metálico */
     flex-shrink: 0;
 }
 
@@ -166,63 +175,69 @@ p {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: grayscale(20%); /* Suave efecto oscuro en la imagen */
 }
 
 .greeting-text {
     text-align: left;
-    font-family: 'Lora', serif;
+    font-family: 'Roboto Mono', monospace;
     font-style: italic;
-    font-size: 1.1em;
+    font-size: 1em;
     padding: 15px;
-    border: 1px solid #ddd;
-    border-left: 5px solid var(--secondary-color); /* Purple accent on the left */
+    border: 1px solid var(--secondary-color);
     border-radius: var(--border-radius);
-    background-color: #faf9ff; /* Very slight purple tint for the blockquote */
+    background-color: #2b2b40; /* Ligeramente más claro que el fondo de la tarjeta */
     margin-top: 10px;
+    color: var(--secondary-color);
 }
 
-/* Signature */
+/* Firma */
 .signature {
     margin-top: 40px;
     margin-bottom: 20px;
     align-self: flex-end; 
     text-align: right;
     padding-top: 10px;
+    border-top: 1px dashed var(--secondary-color);
 }
 
 .sender-name {
-    font-family: 'Lora', serif;
-    font-size: 1.6em;
-    font-style: italic;
-    color: var(--primary-color);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1.8em;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--accent-color);
     margin: 5px 0 0 0;
 }
 
-/* --- 5. Button Style --- */
+/* --- 5. Botón de Navegación --- */
 .next-btn {
-    background-color: var(--secondary-color); /* Bright Lavender Button */
-    color: white;
-    border: none;
+    background-color: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
     padding: 10px 20px;
-    border-radius: var(--border-radius);
+    border-radius: 30px;
     font-size: 1em;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.3s, box-shadow 0.3s;
-    margin-top: 20px;
+    transition: all 0.3s ease;
+    margin-top: 30px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 .next-btn:hover {
-    background-color: #8e44ad; /* Darker lavender hover */
-    box-shadow: 0 4px 10px rgba(155, 89, 182, 0.5);
+    background-color: var(--accent-color);
+    color: var(--card-bg);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
 }
 
 /* --- 6. Responsiveness --- */
 @media (max-width: 700px) {
     .letter-container {
         padding: 20px;
+        max-width: 95%;
     }
     
     .content-box {
@@ -233,9 +248,9 @@ p {
     }
 
     .image-placeholder {
-        min-width: 150px;
-        max-width: 150px;
-        height: 150px;
+        min-width: 120px;
+        max-width: 120px;
+        height: 120px;
     }
 
     .text-content {
@@ -244,9 +259,7 @@ p {
 
     .greeting-text {
         text-align: center;
-        padding: 10px;
-        border-left: none;
-        border-top: 5px solid var(--secondary-color); /* Move accent to the top */
+        padding: 15px;
     }
 
     .signature {
