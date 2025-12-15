@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Secure Message Just For You</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+
+    <div class="letter-container">
+        
+        <div class="letter-step active" id="step-0" style="display: flex;">
+            <header class="lock-header">
+                <h1 class="animate__animated animate__fadeInDown">🔐 Security Check Required</h1>
+                <p>To ensure this message reaches the right person, please answer this secret question:</p>
+            </header>
+            
+            <div class="password-area">
+                <label for="answer-input">What is the color of the sky on a sunny day? (One word, lowercase)</label>
+                <input type="text" id="answer-input" placeholder="Your Answer...">
+                <button id="unlock-btn">Unlock Message</button>
+                <p id="error-message" class="error-text"></p>
+            </div>
+        </div>
+
+        <div class="letter-step" id="step-1">
+            <header>
+                <h1 class="animate__animated animate__zoomIn">🌟 Welcome to Your Letter! 🌟</h1>
+                <p>The security check passed successfully. Click 'Continue' to see the message.</p>
+            </header>
+            <button class="next-btn primary-btn" data-next="step-2">Continue</button>
+        </div>
+
+        <div class="letter-step" id="step-2">
+            <div class="content-box">
+                <div class="image-placeholder animate__animated animate__fadeInLeft">
+                    <img src="your-image.jpg" alt="A meaningful photo or illustration">
+                </div>
+                <div class="text-content animate__animated animate__fadeInRight">
+                    <h2>Dearest Friend,</h2>
+                    <p class="greeting-text">
+                        **[Your Greeting/Hook - Ready to Edit]**<br>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                </div>
+            </div>
+            <button class="next-btn" data-next="step-3">Next Chapter (1/3)</button>
+        </div>
+
+        <div class="letter-step" id="step-3">
+             <h2 class="animate__animated animate__fadeInDown">Moments We Shared</h2>
+            <p class="animate__animated animate__fadeInUp">
+                **[Your Main Body Text - Ready to Edit]**<br>
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                <br><br>
+                Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.
+            </p>
+            <button class="next-btn" data-next="step-4">Almost There (2/3)</button>
+        </div>
+
+        <div class="letter-step" id="step-4">
+            <h2 class="animate__animated animate__flash">The Future Awaits</h2>
+            <p class="animate__animated animate__fadeInUp">
+                **[Your Conclusion and Farewell - Ready to Edit]**<br>
+                Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur. I just wanted to remind you how much your friendship means to me. Thank you for everything.
+            </p>
+            <div class="signature animate__animated animate__fadeInUpBig">
+                <p>With Endless Gratitude,</p>
+                <p class="sender-name">Your Name</p>
+            </div>
+            <p class="final-message">
+                **P.S.** This secure message was created with you in mind. See you soon!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const nextButtons = document.querySelectorAll('.next-btn');
+        const steps = document.querySelectorAll('.letter-step');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const answerInput = document.getElementById('answer-input');
+        const errorMessage = document.getElementById('error-message');
+
+        // --- 1. Security Lock Logic ---
+        const SECRET_ANSWER = "blue"; 
+
+        unlockBtn.addEventListener('click', () => {
+            const userAnswer = answerInput.value.toLowerCase().trim();
+            if (userAnswer === SECRET_ANSWER) {
+                // Success: Fade out lock screen and show step 1
+                const currentStep = document.getElementById('step-0');
+                const nextStep = document.getElementById('step-1');
+                
+                currentStep.classList.remove('active');
+                currentStep.classList.add('animate__animated', 'animate__fadeOutUp');
+
+                // Wait for the fade out to complete (1s for Animate.css)
+                setTimeout(() => {
+                    currentStep.style.display = 'none';
+                    nextStep.style.display = 'flex'; // Show step 1
+                    nextStep.classList.add('active'); 
+                    nextStep.classList.add('animate__animated', 'animate__fadeIn');
+                }, 1000); 
+
+            } else {
+                // Failure: Show error message and shake the input
+                errorMessage.textContent = "Incorrect answer. Please try again or contact the sender.";
+                answerInput.classList.add('animate__animated', 'animate__shakeX');
+                setTimeout(() => {
+                    answerInput.classList.remove('animate__animated', 'animate__shakeX');
+                    errorMessage.textContent = "";
+                }, 1000); 
+            }
+        });
+
+        // --- 2. Step Navigation Logic ---
+        nextButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const currentStep = button.closest('.letter-step');
+                const nextStepId = button.getAttribute('data-next');
+                const nextStep = document.getElementById(nextStepId);
+
+                if (nextStep) {
+                    // 1. Hide Current Step with Fade Out
+                    currentStep.classList.remove('active');
+                    currentStep.classList.add('animate__animated', 'animate__fadeOut'); 
+
+                    // 2. Wait for the animation to finish
+                    setTimeout(() => {
+                        currentStep.style.display = 'none'; 
+                        currentStep.classList.remove('animate__animated', 'animate__fadeOut');
+                        
+                        // 3. Show Next Step with Fade In
+                        nextStep.style.display = 'flex'; 
+                        nextStep.classList.add('active');
+                        // Use a different entry animation for a varied experience
+                        const entryClass = nextStepId === 'step-4' ? 'animate__zoomIn' : 'animate__fadeInUp'; 
+                        nextStep.classList.add('animate__animated', entryClass);
+
+                        // 4. Clean up animation class after use
+                        setTimeout(() => {
+                            nextStep.classList.remove('animate__animated', entryClass);
+                        }, 1000);
+                        
+                    }, 500); // Shorter delay for smoother internal transitions
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
