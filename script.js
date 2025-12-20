@@ -3,14 +3,34 @@ particlesJS.load('particles-js', 'https://cdn.jsdelivr.net/gh/VincentGarreau/par
 
 const SECRET_ANSWER = "azul";
 
+// --- 1. Lógica de Login (ACTUALIZADO PARA AUTOREPRODUCCIÓN) ---
 document.getElementById('unlock-btn').addEventListener('click', () => {
     const input = document.getElementById('answer-input').value.toLowerCase();
+    
     if (input === SECRET_ANSWER) {
+        // 1. Esconder la pantalla de login
         document.getElementById('step-0').style.opacity = '0';
+        
         setTimeout(() => {
             document.getElementById('step-0').style.display = 'none';
             document.getElementById('desktop-step').style.display = 'block';
-        }, 800);
+            
+            // 2. ABRIR EL REPRODUCTOR
+            openModal('modal-music');
+            openModal('modal-letter');
+            openModal('modal-gallery');
+            
+            // 3. INICIAR LA REPRODUCCIÓN (Llamando a la función del reproductor)
+            // Usamos un pequeño retraso para asegurar que el modal ya esté visible y no haya problemas de contexto.
+            setTimeout(() => {
+                // Simulamos el clic para asegurar que se actualicen los íconos de play/pause y la animación del CD
+                document.getElementById('play-pause-btn').click(); 
+                
+                // Si la canción no empieza (por políticas de autoplay del navegador), la línea de arriba fallará,
+                // pero si el navegador lo permite, ¡la canción sonará!
+            }, 100); 
+
+        }, 800); // 800ms es el tiempo que dura la transición de fadeOut
     } else {
         document.getElementById('error-message').innerText = "Acceso denegado.";
     }
@@ -154,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Galería estilo macOS: selección de miniaturas, prev/next, búsqueda, teclado
-(function() {
+(function () {
     const thumbStrip = document.getElementById('thumb-strip');
     if (!thumbStrip) return;
 
@@ -172,12 +192,12 @@ document.addEventListener('DOMContentLoaded', () => {
         current = index;
         const img = thumbs[current];
         viewerImg.src = img.src;
-        caption.innerText = img.alt || `Foto ${current+1}`;
+        caption.innerText = img.alt || `Foto ${current + 1}`;
         thumbs.forEach(t => t.classList.remove('active-thumb'));
         img.classList.add('active-thumb');
 
         // Scroll thumbnail into view
-        img.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+        img.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
 
     thumbs.forEach((t, i) => {
@@ -220,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // Bloqueo de la vista en pantallas pequeñas (móvil)
-(function() {
+(function () {
     const MOBILE_BREAKPOINT = 720; // ancho en px por debajo del cual se bloquea
     const mobileBlock = document.getElementById('mobile-block');
     if (!mobileBlock) return;
@@ -253,3 +273,69 @@ document.addEventListener('DOMContentLoaded', () => {
     // Ejecutar inmediatamente en caso de que script se cargue después del DOM
     checkMobileView();
 })();
+
+// --- NUEVA LÓGICA DEL REPRODUCTOR MP3 ---
+
+const audioTrack = document.getElementById('audio-track');
+const playPauseBtn = document.getElementById('play-pause-btn');
+const cdVinyl = document.getElementById('cd-vinyl');
+const seekBar = document.getElementById('seek-bar');
+const currentTimeDisplay = document.getElementById('current-time');
+const durationDisplay = document.getElementById('duration');
+
+let isPlaying = false;
+
+// Formatea el tiempo de segundos a M:SS
+function formatTime(seconds) {
+    // Usamos Math.floor para asegurar que solo tomamos la parte entera
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, '0');
+    return `${minutes}:${remainingSeconds}`;
+}
+
+// 1. Botón Play/Pause
+playPauseBtn.addEventListener('click', () => {
+    if (isPlaying) {
+        audioTrack.pause();
+        playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        cdVinyl.classList.remove('is-playing');
+    } else {
+        // Al darle play, cargamos la metadata si no estaba lista, aunque normalmente ya está cargada
+        audioTrack.play();
+        playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        cdVinyl.classList.add('is-playing');
+    }
+    isPlaying = !isPlaying;
+});
+
+// 2. Inicializar la duración al cargar la metadata del audio
+audioTrack.addEventListener('loadedmetadata', () => {
+    // Si la duración es finita (no NaN ni Infinity)
+    if (isFinite(audioTrack.duration)) {
+        durationDisplay.textContent = formatTime(audioTrack.duration);
+        seekBar.max = audioTrack.duration;
+    } else {
+        // Fallback si el navegador no puede leer la duración inmediatamente
+        durationDisplay.textContent = '--:--';
+        seekBar.max = 100;
+    }
+});
+
+// 3. Actualizar la barra y el tiempo mientras se reproduce
+audioTrack.addEventListener('timeupdate', () => {
+    seekBar.value = audioTrack.currentTime;
+    currentTimeDisplay.textContent = formatTime(audioTrack.currentTime);
+});
+
+// 4. Saltar a una posición al mover la barra
+seekBar.addEventListener('change', () => {
+    audioTrack.currentTime = seekBar.value;
+});
+
+// 5. Reiniciar al finalizar
+audioTrack.addEventListener('ended', () => {
+    isPlaying = false;
+    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+    cdVinyl.classList.remove('is-playing');
+    audioTrack.currentTime = 0;
+});

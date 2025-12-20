@@ -43,15 +43,15 @@
 
         <div class="desktop-icons">
             <div class="icon" data-target="modal-letter">
-                <img src="https://cdn-icons-png.flaticon.com/512/6561/6561214.png" alt="Carta"  onclick="openModal('modal-letter')">
+                <i class="fas fa-envelope-open-text" aria-label="Abrir carta" onclick="openModal('modal-letter')"></i>
                 <span>Broddy's Letter.doc</span>
             </div>
             <div class="icon" data-target="modal-music">
-                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968750.png" alt="Spotify" onclick="openModal('modal-music')">
+                <i class="fas fa-music" aria-label="Abrir música" onclick="openModal('modal-music')"></i>
                 <span>Música</span>
             </div>
             <div class="icon" data-target="modal-gallery">
-                <img src="https://cdn-icons-png.flaticon.com/512/833/833453.png" alt="Fotos" onclick="openModal('modal-gallery')">
+                <i class="fas fa-images" aria-label="Abrir galería" onclick="openModal('modal-gallery')"></i>
                 <span>Galería</span>
             </div>
         </div>
@@ -67,23 +67,66 @@
             </div>
             <div class="window-content letter-bg">
                 <h1>Hola de nuevo,</h1>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua...</p>
-                <div class="signature">Con amor, Broddy</div>
+                <p>
+                    Realmente no se de donde me nació la idea de hacer algo asi jajaja, vi muchos videos de diferentes tipos de cartas que hacía la gente,
+                    unas cosas que realmente me volaban la cabeza, mas que todo que la idea era hacer una carta a mano (fallos logisticos de mi parte) y pues
+                    esto, por las circustancias es mi carta hecha con mis manos. <br /><br />
+                    
+                    No sabes cuanto agradezco a la vida por permitirme conocerte y compartir momentos tan especiales juntos, aún nos hace falta un monton por vivir,
+                    muchas experiencias de las que hablamos juntos, y aunque hasta el momento la vida nos ha mezclado en algunas cosas muy puntuales jajaja 🤣 se que
+                    no habria nadie mas con quien quisiera haberlas compartido mas que contigo. <br /><br />
+                    
+                    Por lo tanto, desearte el mejor de los cumpleaños, espero pases un excelente día, que lo disfrutes como tu sabes disfrutarlo y con la calidad del
+                    circulo que se que en este momento te rodea, que de aquí en adelante, sientas la libertad de que fluya tu corazón, sientas la libertad de ser, sentir y sobre todo,
+                    de amar.<br /><br />
+
+                    Feliz cumpleaños 💕 <br />
+                    
+                    
+                </p>
+                <div class="signature">Love, Omar</div><br/>
+                <div><small>(JASJAS esa firma fue bien cursi)</small></div>
             </div>
         </div>
 
         <div class="window modal" id="modal-music">
-            <div class="window-header">
+            <div class="window-header drag-handle">
                 <div class="controls">
                     <span class="close red" onclick="closeModal('modal-music')"></span>
                     <span class="yellow"></span>
                     <span class="green"></span>
                 </div>
-                <div class="title">Spotify Player</div>
+                <div class="title">Musica</div>
             </div>
-            <div class="window-content">
-                <iframe src="https://open.spotify.com/embed/track/4tkkyHyE4B3LkOoUbDgGKs?utm_source=generator" width="100%" height="380" frameborder="0" allow="encrypted-media"></iframe>
-                <!-- <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4tkkyHyE4B3LkOoUbDgGKs?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe> -->
+            
+            <div class="window-content music-player-content">
+                <div class="player-container">
+                    
+                    <div class="album-art-container">
+                        <div class="cd-vinyl" id="cd-vinyl">
+                            </div>
+                    </div>
+
+                    <div class="player-controls">
+                        <h3 id="song-title">Bichito (Carta abierta para Adrián)</h3>
+                        <p class="artist-name">Rupatrupa</p>
+
+                        <div class="progress-bar-container">
+                            <span id="current-time">0:00</span>
+                            <input type="range" id="seek-bar" value="0" max="100" class="progress-slider">
+                            <span id="duration">4:51</span>
+                        </div>
+
+                        <div class="control-buttons">
+                            <button class="control-btn" id="prev-btn"><i class="fas fa-step-backward"></i></button>
+                            <button class="control-btn play-pause-btn" id="play-pause-btn"><i class="fas fa-play"></i></button>
+                            <button class="control-btn" id="next-btn"><i class="fas fa-step-forward"></i></button>
+                        </div>
+                        <audio id="audio-track" src="cancion.mp3"></audio>
+                        <!-- <video id="audio-track" src="tu_cancion.mp4" style="display:none;"></video> -->
+                    </div>
+
+                </div>
             </div>
         </div>
 
@@ -133,9 +176,9 @@
 
         <div class="dock-container">
             <div class="dock">
-                <img src="https://cdn-icons-png.flaticon.com/512/6561/6561214.png" onclick="openModal('modal-letter')">
-                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968750.png" onclick="openModal('modal-music')">
-                <img src="https://cdn-icons-png.flaticon.com/512/833/833453.png" onclick="openModal('modal-gallery')">
+                <i class="fas fa-envelope-open-text" aria-label="Abrir carta" onclick="openModal('modal-letter')"></i>
+                <i class="fas fa-music" aria-label="Abrir música" onclick="openModal('modal-music')"></i>
+                <i class="fas fa-images" aria-label="Abrir galería" onclick="openModal('modal-gallery')"></i>
             </div>
         </div>
     </main>

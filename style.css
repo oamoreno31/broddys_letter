@@ -7,12 +7,13 @@ body, html {
     width: 100%; height: 100%;
     font-family: var(--mac-font);
     overflow: hidden;
-    background: #1e1e1e;
+    /* Fondo general: degradado morado pastel */
+    background: linear-gradient(135deg, var(--bg-gradient-start, #f5ecff) 0%, var(--bg-gradient-end, #efe7ff) 100%);
 }
 
 #particles-js {
     position: absolute; width: 100%; height: 100%;
-    background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+    background: linear-gradient(135deg, var(--pastel-light, #efe7ff) 0%, rgba(230,220,255,0.9) 100%);
     z-index: 1;
 }
 
@@ -21,20 +22,21 @@ body, html {
     position: absolute; z-index: 100;
     width: 100%; height: 100%;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.3); backdrop-filter: blur(25px);
-    color: white; transition: 0.8s;
+    background: linear-gradient(180deg, rgba(142,111,255,0.06), rgba(230,220,255,0.03));
+    backdrop-filter: blur(18px);
+    color: var(--pastel-dark, #5b2e91); transition: 0.6s;
 }
 
 .user-avatar {
     width: 100px; height: 100px;
-    background: rgba(255,255,255,0.2);
+    background: var(--pastel-light, #efe7ff);
     border-radius: 50%; display: flex; align-items: center; justify-content: center;
     font-size: 50px; margin-bottom: 20px;
 }
 
 .password-box {
-    display: flex; background: rgba(255,255,255,0.2);
-    padding: 5px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.3);
+    display: flex; background: rgba(147,112,219,0.08);
+    padding: 6px; border-radius: 20px; border: 1px solid rgba(147,112,219,0.12);
 }
 
 .password-box input {
@@ -43,8 +45,8 @@ body, html {
 }
 
 .password-box button {
-    background: white; border: none; border-radius: 50%;
-    width: 35px; height: 35px; cursor: pointer;
+    background: var(--pastel-main, #8e6fff); border: none; border-radius: 50%;
+    width: 36px; height: 36px; cursor: pointer; color: white;
 }
 
 /* ESCRITORIO */
@@ -53,10 +55,10 @@ body, html {
 }
 
 .mac-navbar {
-    height: 30px; background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(10px); display: flex;
+    height: 30px; background: rgba(147,112,219,0.06);
+    backdrop-filter: blur(8px); display: flex;
     justify-content: space-between; align-items: center;
-    padding: 0 20px; color: white; font-size: 13px;
+    padding: 0 20px; color: var(--pastel-dark, #5b2e91); font-size: 13px;
 }
 
 .left-nav span, .right-nav i, .right-nav span { margin: 0 10px; cursor: default; }
@@ -71,42 +73,46 @@ body, html {
 
 .icon img { width: 60px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3)); }
 .icon span {
-    display: block; color: white; font-size: 12px; margin-top: 5px;
-    text-shadow: 1px 1px 3px black;
+    display: block; color: var(--pastel-dark, #5b2e91); font-size: 12px; margin-top: 8px;
+}
+
+.icon i {
+    font-size: 48px; color: var(--pastel-main, #8e6fff);
+    display: block; width: 60px; height: 60px; text-align: center; line-height: 60px;
+    border-radius: 12px; background: linear-gradient(180deg, rgba(155,123,255,0.06), rgba(155,123,255,0.02));
+    box-shadow: 0 8px 20px rgba(139,111,255,0.08);
 }
 
 /* VENTANAS (MODALES) */
 .window {
-    position: absolute; top: 15%; left: 25%;
-    width: 800px; background: rgba(255,255,255,0.9);
+    position: absolute; top: 12%; left: 22%;
+    width: 800px; background: var(--window-bg, rgba(255,255,255,0.96));
     border-radius: 12px; overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    box-shadow: 0 20px 50px rgba(99,49,139,0.12);
     display: none; flex-direction: column;
-    z-index: 50; transform: scale(0.9); transition: 0.3s;
-    touch-action: none;
+    z-index: 50; transform: scale(0.98); transition: 0.22s;
+    touch-action: none; border: 1px solid rgba(142,111,255,0.06);
 }
 
 .window-header {
-    background: #e1e1e1; height: 35px; display: flex;
+    background: linear-gradient(180deg, var(--pastel-light, #f3e8ff), #fbf7ff); height: 36px; display: flex;
     align-items: center; padding: 0 15px; position: relative;
-    cursor: grab;
-    -webkit-user-select: none;
-    user-select: none;
+    cursor: grab; -webkit-user-select: none; user-select: none;
 }
 
 .controls { display: flex; gap: 8px; }
 .controls span { width: 12px; height: 12px; border-radius: 50%; cursor: pointer; }
-.red { background: #ff5f56; }
-.yellow { background: #ffbd2e; }
-.green { background: #27c93f; }
+.red { background: #f28bdc; }
+.yellow { background: #ffd6a6; }
+.green { background: #b7ffb3; }
 
 .window-header .title {
-    flex-grow: 1; text-align: center; font-size: 13px; font-weight: 600; color: #666;
+    flex-grow: 1; text-align: center; font-size: 13px; font-weight: 600; color: var(--pastel-dark, #5b2e91);
 }
 
-.window-content { padding: 25px; color: #333; height: 400px; overflow-y: auto; }
+.window-content { padding: 25px; color: var(--pastel-dark, #5b2e91); height: 400px; overflow-y: auto; }
 
-.letter-bg { background: #fffcf2; font-family: 'Lora', serif; }
+.letter-bg { background: linear-gradient(180deg, #fffafc, #fff9ff); font-family: 'Lora', serif; }
 
 /* DOCK */
 .dock-container {
@@ -115,17 +121,18 @@ body, html {
 }
 
 .dock {
-    background: rgba(255,255,255,0.2);
-    backdrop-filter: blur(15px); padding: 10px;
-    border-radius: 20px; display: flex; gap: 15px;
-    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(147,112,219,0.06);
+    backdrop-filter: blur(10px); padding: 10px;
+    border-radius: 20px; display: flex; gap: 18px;
+    border: 1px solid rgba(147,112,219,0.08);
 }
 
-.dock img {
-    width: 50px; cursor: pointer; transition: 0.2s;
+.dock i {
+    font-size: 36px; width: 50px; height: 50px; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--pastel-main, #8e6fff); cursor: pointer; transition: transform 0.18s;
 }
 
-.dock img:hover { transform: scale(1.3) translateY(-10px); }
+.dock i:hover { transform: translateY(-8px) scale(1.15); }
 
 /* GALERIA GRID */
 .grid-gallery {
@@ -197,8 +204,8 @@ body, html {
 }
 
 .viewer-caption {
-    position: absolute; left: 12px; bottom: 8px; background: rgba(255,255,255,0.8);
-    padding: 6px 10px; border-radius: 6px; font-size: 13px; color: #333;
+    position: absolute; left: 12px; bottom: 8px; background: rgba(255,255,255,0.9);
+    padding: 6px 10px; border-radius: 6px; font-size: 13px; color: var(--pastel-dark, #5b2e91);
 }
 
 .thumb-strip {
@@ -215,25 +222,25 @@ body, html {
 
 .thumb-strip img.active-thumb {
     transform: translateY(-4px);
-    border-color: #2b7cff;
-    box-shadow: 0 10px 30px rgba(43,124,255,0.12);
+    border-color: var(--pastel-main, #8e6fff);
+    box-shadow: 0 10px 30px rgba(139,111,255,0.10);
 }
 
 /* Overlay para bloquear la vista en móviles */
 #mobile-block {
-  position: fixed;
-  inset: 0;
-  display: none;
-  z-index: 99999;
-  background: rgba(8, 12, 20, 0.88);
-  color: #ffffff;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
-  pointer-events: auto;
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 99999;
+    background: linear-gradient(180deg, rgba(83,46,122,0.85), rgba(116,60,164,0.9));
+    color: #ffffff;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    pointer-events: auto;
 }
 
 .mobile-message {
@@ -259,4 +266,332 @@ body, html {
 /* Si quieres forzar que no se pueda hacer scroll detrás del overlay */
 body.mobile-blocked {
   overflow: hidden !important;
+}
+
+/* --- Nuevas Variables de Color --- */
+:root {
+    --mac-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    /* Colores Morados Pastel */
+    --pastel-main: #8e6fff; /* Color principal morado */
+    --pastel-light: #efe7ff; /* Lila muy claro para fondos */
+    --pastel-dark: #5b2e91; /* Morado oscuro para texto */
+    --window-bg: #ffffff; /* Fondo de ventanas */
+    --bg-gradient-start: #f5ecff;
+    --bg-gradient-end: #efe7ff;
+}
+
+/* Modificación de la apariencia de la ventana de música */
+.music-player-content {
+    background-color: var(--window-bg); /* Fondo blanco o muy claro */
+    height: 480px; /* Aumentamos la altura para el reproductor */
+}
+
+.player-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 10px;
+}
+
+/* ---------------------------------------------------- */
+/* DISC CD/VINILO Y ANIMACIÓN                         */
+/* ---------------------------------------------------- */
+.album-art-container {
+    width: 200px;
+    height: 200px;
+    background-color: #333;
+    border-radius: 50%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    position: relative;
+}
+
+.cd-vinyl {
+    width: 100%;
+    height: 100%;
+    /* Reemplaza la URL de abajo con la portada de tu álbum */
+    background-image: url('album_cover.jpg'); 
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    animation: none; /* Se activa con JS al hacer Play */
+    transition: box-shadow 0.3s;
+}
+
+.cd-vinyl::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background-color: var(--pastel-light);
+    border: 5px solid var(--pastel-dark);
+}
+
+.cd-vinyl.is-playing {
+    animation: rotate 5s linear infinite;
+    box-shadow: 0 0 15px var(--pastel-main);
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+/* ---------------------------------------------------- */
+/* CONTROLES Y BARRA DE PROGRESO                      */
+/* ---------------------------------------------------- */
+.player-controls {
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+#song-title {
+    color: var(--pastel-dark);
+    margin-bottom: 5px;
+}
+.artist-name {
+    color: var(--pastel-main);
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+/* Barra de Progreso */
+.progress-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 0.8em;
+    color: var(--pastel-dark);
+}
+
+.progress-slider {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: var(--pastel-light);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.progress-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--pastel-main);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Botones de Control */
+.control-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.control-btn {
+    background: var(--pastel-main);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.play-pause-btn {
+    width: 60px;
+    height: 60px;
+    background: var(--pastel-dark);
+}
+
+.control-btn:hover {
+    background: var(--pastel-light);
+    transform: scale(1.05);
+}
+
+.play-pause-btn:hover {
+    background: var(--pastel-main);
+}
+
+/* ==================================================== */
+/* 4. ADAPTACIÓN A MÓVIL (iOS iPhone Style)             */
+/* ==================================================== */
+
+@media (max-width: 820px) {
+    
+    /* BLOQUEAR ACCESO AL ESCRITORIO EN PANTALLAS PEQUEÑAS */
+    #mobile-block {
+        display: flex; /* Mostrar el overlay de advertencia por defecto */
+    }
+
+    /* Ocultar el escritorio y la barra de navegación de Mac */
+    .desktop {
+        display: none !important;
+    }
+    .mac-navbar {
+        display: none !important;
+    }
+
+    /* FORZAR VISTA iOS después del desbloqueo */
+    .desktop.ios-view {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        height: 100vh;
+        width: 100vw;
+        background: var(--bg-gradient-start);
+        padding: 0;
+    }
+    
+    /* Esconder la barra de iconos del escritorio */
+    .desktop-icons {
+        display: none;
+    }
+
+    /* Ocultar el Dock */
+    .dock-container {
+        display: none;
+    }
+    
+    /* ---------------------------------------------------- */
+    /* VISTA DE PANTALLA DE INICIO SIMPLIFICADA (APPS)      */
+    /* ---------------------------------------------------- */
+    .ios-app-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        padding: 30px 15px;
+        width: 100%;
+        max-width: 420px;
+    }
+    
+    .ios-app-grid .icon {
+        width: auto;
+        padding: 0;
+        text-align: center;
+    }
+    
+    .ios-app-grid .icon i {
+        /* Estilo de ícono de iOS (esquinas más redondeadas, sombra sutil) */
+        font-size: 32px;
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        border-radius: 12px;
+        background: var(--window-bg);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        color: var(--pastel-main);
+    }
+    
+    .ios-app-grid .icon span {
+        font-size: 10px;
+        color: var(--pastel-dark);
+        margin-top: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ---------------------------------------------------- */
+    /* MODALES DE iOS (Ventana Modal a Pantalla Completa)   */
+    /* ---------------------------------------------------- */
+    .window {
+        /* Fuerza la ventana a ocupar toda la pantalla */
+        width: 100% !important;
+        height: 100% !important;
+        top: 0 !important;
+        left: 0 !important;
+        margin: 0 !important;
+        border-radius: 0;
+        box-shadow: none;
+        transform: none !important;
+        transition: transform 0.3s ease-out; /* Slide-up */
+    }
+
+    .window-header {
+        /* Barra de navegación de iOS (más alta, fondo blanco) */
+        background: white;
+        height: 50px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .window-header .controls {
+        display: none; /* Ocultar semáforos */
+    }
+    
+    .window-header .title {
+        font-size: 17px;
+        font-weight: 600;
+        color: #333;
+        /* Reemplazar el botón de cerrar con un botón de 'Done' o 'Atrás' */
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* Estilo del contenido para ocupar el resto de la pantalla */
+    .window-content {
+        padding: 20px 15px;
+        height: calc(100vh - 50px);
+        box-sizing: border-box;
+    }
+    
+    /* Ajustes específicos del reproductor de música en iOS */
+    .music-player-content {
+        height: 100%;
+    }
+    
+    .player-container {
+        padding-top: 50px;
+    }
+    
+    /* El CD debe ser más pequeño en móvil */
+    .album-art-container {
+        width: 150px;
+        height: 150px;
+    }
+    
+    /* Forzar que la barra de progreso use el ancho completo */
+    .player-controls {
+        max-width: 90%;
+    }
+
+    /* Ajustes de Galería para iOS */
+    .gallery-toolbar {
+        display: none;
+    }
+
+    .gallery-body {
+        height: 100%;
+        flex-direction: column;
+    }
+
+    .gallery-sidebar {
+        width: 100%;
+        height: 60px;
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 8px 0;
+    }
+    
+    .gallery-main {
+        flex: 1;
+        padding: 0;
+    }
 }
